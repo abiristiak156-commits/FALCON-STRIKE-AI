@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FALCON-STRIKE AI | BVR Combat & Loyal Wingman C2</title>
+<style>
+  body { background:#050811; color:#e2e8f0; font-family:Consolas,monospace; padding:18px; margin:0; }
+  header { display:flex; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:12px; margin-bottom:16px; flex-wrap:wrap; }
+  h1 { color:#f59e0b; font-size:1.38rem; margin:0; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; }
+  @media(max-width:850px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:#0d1323; border:1px solid #1e293b; border-radius:8px; padding:14px; }
+  canvas { width:100%; height:340px; background:#03050b; border:1px solid #1e293b; border-radius:6px; display:block; }
+  button { background:#d97706; color:#fff; border:none; padding:9px 13px; font-weight:bold; border-radius:5px; cursor:pointer; margin:10px 6px 0 0; font-size:0.82rem; }
+  button.red { background:#e11d48; }
+  .box { background:#070b16; border-left:4px solid #f59e0b; padding:9px; margin-bottom:9px; font-size:0.84rem; line-height:1.45; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>FALCON-STRIKE AI // BVR & LOYAL WINGMAN C2</h1><small style="color:#94a3b8;">BVR Missile Engagement, Drone Swarm Teaming, Phantom Decoys & Hypersonic Warning</small></div>
+  <div style="text-align:right;color:#38bdf8;font-size:0.85rem;"><strong>Istiak Abir & Nusrat Jahan Orin</strong><br><small style="color:#94a3b8;">Department of ICE, BAUET</small></div>
+</header>
+<div class="grid">
+  <div class="card">
+    <canvas id="combatCanvas" width="560" height="340"></canvas>
+    <button onclick="runCombat('BVR')">Launch Loyal Wingman & BVR</button>
+    <button class="red" onclick="runCombat('HYPER')">Hypersonic Warning & Decoys</button>
+  </div>
+  <div class="card">
+    <div class="box" id="m3"><strong>MODULE 3 (BAY-INTERCEPT BVR):</strong> Fire-Control Radar Scanning...</div>
+    <div class="box" id="m4" style="border-color:#38bdf8;"><strong>MODULE 4 (FALCON-SWARM UAV):</strong> 3 Loyal Wingmen in Formation</div>
+    <div class="box" id="m10" style="border-color:#a855f7;"><strong>MODULE 10 (PHANTOM-DECOY):</strong> MALD Ghost Pods Armed</div>
+    <div class="box" id="m11" style="border-color:#f43f5e;"><strong>MODULE 11 (SONIC-BOOM AI):</strong> Stratospheric IR Space Watch Clear</div>
+    <div class="box" id="m13" style="border-color:#34d399;"><strong>MODULE 13 (AERO-SIM AI):</strong> Tactical Dogfight Neural Core Ready</div>
+  </div>
+</div>
+<script>
+const c = document.getElementById('combatCanvas'), ctx = c.getContext('2d');
+function drawCombat(mode){
+  ctx.clearRect(0,0,560,340);
+  ctx.strokeStyle='#172036';
+  for(let i=0;i<560;i+=45){ ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,340); ctx.stroke(); }
+  for(let j=0;j<340;j+=45){ ctx.beginPath(); ctx.moveTo(0,j); ctx.lineTo(560,j); ctx.stroke(); }
+
+  // Lead Fighter
+  ctx.fillStyle='#38bdf8'; ctx.fillRect(70,160,18,18); ctx.fillText('BAF LEAD FIGHTER',45,195);
+  // Loyal Wingmen
+  ctx.fillStyle='#34d399';
+  [[145,115],[165,168],[145,220]].forEach(([x,y],i)=>{
+    ctx.beginPath(); ctx.arc(x,y,6,0,Math.PI*2); ctx.fill();
+    ctx.fillText('UAV-'+(i+1),x-15,y-10);
+  });
+
+  if(mode==='BVR'){
+    ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(460,150,9,0,Math.PI*2); ctx.fill();
+    ctx.fillText('HOSTILE STEALTH (72 km)',390,132);
+    ctx.strokeStyle='#f59e0b'; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(165,168); ctx.lineTo(460,150); ctx.stroke();
+    ctx.fillStyle='#fbbf24'; ctx.fillText('BVR NEZ LOCK -> FIRE',260,150);
+  } else if(mode==='HYPER'){
+    ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(480,65,9,0,Math.PI*2); ctx.fill();
+    ctx.fillText('HYPERSONIC (Mach 6.2)',395,50);
+    ctx.fillStyle='#c084fc';
+    [[290,90],[310,140],[285,200],[320,250]].forEach(([x,y])=>{
+      ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fill();
+    });
+    ctx.fillText('8x PHANTOM GHOST DECOYS',240,275);
+  }
+}
+function runCombat(mode){
+  drawCombat(mode);
+  if(mode==='BVR'){
+    document.getElementById('m3').innerHTML = `<strong>MODULE 3 (BVR INTERCEPT):</strong> <span style="color:#fbbf24;">INSIDE NEZ (72 km)!</span> BVR Missile launched (TTI: 59.9s)`;
+    document.getElementById('m4').innerHTML = `<strong>MODULE 4 (LOYAL WINGMAN):</strong> 3 Unmanned Wingmen forward-sweeping enemy radar`;
+    document.getElementById('m13').innerHTML = `<strong>MODULE 13 (AERO-SIM AI):</strong> Optimal 8.1G Split-S evasion profile computed`;
+  } else {
+    document.getElementById('m11').innerHTML = `<strong>MODULE 11 (SONIC-BOOM AI):</strong> <span style="color:#f43f5e;">Mach 6.2 Threat!</span> Early warning triggered (ETA: 150s)`;
+    document.getElementById('m10').innerHTML = `<strong>MODULE 10 (PHANTOM-DECOY):</strong> 8 Ghost Radar Signatures deployed -> Enemy radar saturated!`;
+  }
+}
+drawCombat(null);
+</script>
+</body>
+</html>
